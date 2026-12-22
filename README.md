@@ -200,7 +200,7 @@ A：解锁/Root 流程本身与内存、存储容量无关，只跟机型 SKU �
 - **[touchscale/Oplus-Multi-Root](https://github.com/touchscale/Oplus-Multi-Root)、[daxiaamu/OPlusBox](https://github.com/daxiaamu/OPlusBox)、[RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)** — 降级阶段用到的提权与本地安装工具
 - OPPO 官方固件与 ColorOS 助手（官方整包下载源）
 
-本仓库**不包含**任何官方固件、闭源 APK、Apple 二进制或破解素材；所有文件都由使用者从上述公开渠道自行获取并核对 SHA-256。
+本仓库**不包含**任何官方固件、闭源 APK、Apple 二进制或破解素材；仅在 Release `apks-v1` 中镜像了 4 个未修改的开源 APK（来源/许可/哈希见 [`THIRD_PARTY_APKS.md`](THIRD_PARTY_APKS.md)），其余文件由使用者从上述公开渠道自行获取并核对 SHA-256。
 
 ## 许可
 
