@@ -1,9 +1,12 @@
-﻿# 一键安装 oppo-pad-mini-unlock 技能（Windows PowerShell 5.1+ / PowerShell 7）
-# 用法：irm https://raw.githubusercontent.com/choksta/oppo-pad-mini-unlock-skill/main/install.ps1 | iex
-# 可选环境变量：
-#   $env:SKILL_TAG   指定 Release tag（默认 latest）
-#   $env:SKILLS_DIR  安装父目录（默认 $env:USERPROFILE\.workbuddy\skills）
-#   $env:GH_MIRROR   直连失败时的镜像前缀（默认 https://gh-proxy.com/；设为空字符串禁用）
+﻿# One-click installer for the oppo-pad-mini-unlock agent skill (Windows, PS 5.1+ / PS 7).
+# Usage: irm https://raw.githubusercontent.com/choksta/oppo-pad-mini-unlock-skill/main/install.ps1 | iex
+# ASCII-only on purpose: Windows PowerShell 5.1 reads BOM-less .ps1 files as ANSI, and
+# raw.githubusercontent.com strips BOM, so non-ASCII literals here would break on some setups.
+#
+# Optional environment variables:
+#   $env:SKILL_TAG   Release tag to install (default: latest)
+#   $env:SKILLS_DIR  Parent directory for skills (default: %USERPROFILE%\.workbuddy\skills)
+#   $env:GH_MIRROR   Mirror prefix used when direct download fails (default: https://gh-proxy.com/; empty string disables)
 
 $ErrorActionPreference = "Stop"
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
@@ -28,17 +31,16 @@ function Get-Pkg([string]$u) {
   try {
     Invoke-WebRequest -Uri $u -OutFile $zip -UseBasicParsing -TimeoutSec 60
   } catch {
-    # Windows PowerShell 5.1 的 Invoke-WebRequest 默认不带进度条也会走 IE 引擎，退回 WebClient
     (New-Object System.Net.WebClient).DownloadFile($u, $zip)
   }
 }
 
-Write-Host "[*] 下载 $url"
+Write-Host "[*] Downloading $url"
 try {
   Get-Pkg $url
 } catch {
   if ($mirror) {
-    Write-Host "[*] 直连失败，改用镜像 $mirror$url"
+    Write-Host "[*] Direct download failed, retrying via mirror $mirror$url"
     Get-Pkg ($mirror + $url)
   } else {
     throw
@@ -49,7 +51,7 @@ $out = Join-Path $tmp "out"
 Expand-Archive -Path $zip -DestinationPath $out -Force
 $src = Join-Path $out $name
 if (-not (Test-Path (Join-Path $src "SKILL.md"))) {
-  throw "压缩包结构异常：未找到 $name\SKILL.md"
+  throw "Unexpected archive layout: $name\SKILL.md not found"
 }
 
 New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
@@ -58,7 +60,7 @@ if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
 Copy-Item -Recurse -Force $src $dest
 Remove-Item -Recurse -Force $tmp
 
-Write-Host "[+] 已安装到: $dest"
+Write-Host "[+] Installed to: $dest"
 Get-ChildItem -Recurse -File $dest | ForEach-Object { Write-Host ("    " + $_.FullName.Substring($dest.Length + 1)) }
-Write-Host "[+] 完成。打开 Agent 客户端新开会话，说「用 oppo-pad-mini-unlock 技能...」即可。"
-Write-Host "    注意：仅适用于 OPPO Pad Mini (OPD2515)，流程会清空数据两次，先看 SKILL.md 的红线与风险。"
+Write-Host "[+] Done. Start a new agent session and ask it to use the 'oppo-pad-mini-unlock' skill."
+Write-Host "    Note: OPPO Pad Mini (OPD2515) only. The flow wipes the tablet twice - read SKILL.md first."
