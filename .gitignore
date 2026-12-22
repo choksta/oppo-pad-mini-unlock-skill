@@ -1,0 +1,10 @@
+*.zip
+*.img
+*.efi
+*.apk
+*.so
+*.ko
+*.bin
+*.mbn
+.DS_Store
+Thumbs.db
