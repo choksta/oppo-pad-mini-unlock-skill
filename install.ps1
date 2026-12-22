@@ -1,4 +1,4 @@
-# 一键安装 oppo-pad-mini-unlock 技能（Windows PowerShell 5.1+ / PowerShell 7）
+﻿# 一键安装 oppo-pad-mini-unlock 技能（Windows PowerShell 5.1+ / PowerShell 7）
 # 用法：irm https://raw.githubusercontent.com/choksta/oppo-pad-mini-unlock-skill/main/install.ps1 | iex
 # 可选环境变量：
 #   $env:SKILL_TAG   指定 Release tag（默认 latest）
