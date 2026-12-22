@@ -45,8 +45,10 @@ ksud -V                       = ksud 3.3.0 (uapi: 2)
 
 ```
 .
-├── README.md                          # 你正在看的：总览 + 使用介绍
+├── README.md                          # 你正在看的：总览 + 一键安装 + 使用介绍
 ├── LICENSE                            # MIT（仓库文档与脚本）
+├── install.ps1                        # 一键安装脚本（Windows PowerShell）
+├── install.sh                         # 一键安装脚本（macOS / Linux / Git Bash）
 ├── THIRD_PARTY_APKS.md                # Release 镜像 APK 的来源、版本、许可与 SHA-256
 ├── docs/
 │   ├── 使用教程.md                    # 从零到完成的手把手教程（人手可跟随）
@@ -61,25 +63,52 @@ ksud -V                       = ksud 3.3.0 (uapi: 2)
 
 ---
 
-## 怎么用这个 Skill
+## ⚡ 一键安装（3 种方式）
 
-### 方式 A：交给 AI Agent 陪跑（WorkBuddy / 支持 SKILL.md 的客户端）
+### 方式 1：把 GitHub 链接发给 AI，让它自己装（零命令）
 
-1. 把 `skill/` 整个目录复制为技能目录：
-   - Windows：`C:\Users\<你>\.workbuddy\skills\oppo-pad-mini-unlock\`
-   - 其它 Agent 客户端：放到它自己的 skills 目录（只要认 `SKILL.md` 的结构即可）
-2. 平板打开 USB 调试并连上电脑，确认 `adb devices` 能看到设备。
-3. 直接对 Agent 说触发词：
+把下面这段直接发给你的 AI Agent（WorkBuddy / Claude Code / Codex / Cursor 等能执行命令或下载文件的都可以）：
+
+> 请安装技能：https://github.com/choksta/oppo-pad-mini-unlock-skill
+> 下载该仓库 Release `v1.0.1` 的 `oppo-pad-mini-unlock.zip`，解压到 `~/.workbuddy/skills/`，确认存在 `~/.workbuddy/skills/oppo-pad-mini-unlock/SKILL.md` 以及 `references/`、`scripts/` 后告诉我。装好后新开会话，用 `oppo-pad-mini-unlock` 技能帮我操作 OPPO Pad Mini。
+
+### 方式 2：一行命令
+
+**通用 Agent 生态**（Claude Code / Codex / Cursor 等，实测安装到 `~/.agents/skills/oppo-pad-mini-unlock`，覆盖 49 个客户端）：
+
+```bash
+npx skills add https://github.com/choksta/oppo-pad-mini-unlock-skill
+```
+
+**WorkBuddy / 指定目录**（装到 `~/.workbuddy/skills/oppo-pad-mini-unlock`）：
+
+Windows PowerShell：
+
+```powershell
+irm https://raw.githubusercontent.com/choksta/oppo-pad-mini-unlock-skill/main/install.ps1 | iex
+```
+
+macOS / Linux / Git Bash：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/choksta/oppo-pad-mini-unlock-skill/main/install.sh | bash
+```
+
+两个安装脚本都是下载本仓库 Release 的 `oppo-pad-mini-unlock.zip` 并解压到技能目录，直连失败会自动改走 `https://gh-proxy.com/` 镜像；想换安装目录可设环境变量 `SKILLS_DIR`（PowerShell 里是 `$env:SKILLS_DIR`）。
+
+### 方式 3：手动
+
+1. 从 [Release v1.0.1](https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/tag/v1.0.1) 下载 `oppo-pad-mini-unlock.zip`（或直接拷仓库 `skill/` 目录）。
+2. 解压到 `C:\Users\<你>\.workbuddy\skills\oppo-pad-mini-unlock\`（其它客户端放各自 skills 目录，只要认 `SKILL.md` 结构即可）。
+3. 平板打开 USB 调试并连上电脑，确认 `adb devices` 能看到设备，然后对 Agent 说触发词：
    - 「用 `oppo-pad-mini-unlock` 技能，帮我按流程把 OPD2515 降级到 16.0.8.310 并解锁 BL + 刷 KernelSU 永久 Root」
    - 或更口语：「帮我把这台 OPPO Pad Mini 解锁 BL 并刷 KernelSU 永久 Root」
 
 Agent 会按 `SKILL.md` 的阶段 0~5 执行，每阶段做验收门检查，并在需要你按物理键（音量上键进 GBL、电源键确认解锁、长按电源、清除数据）时停下来提示你。
 
-> 如果你用的不是 WorkBuddy：直接把它当「纯文本技能手册」用也行——把 `skill/SKILL.md` 内容贴给 AI，或自己在旁边对照 `docs/使用教程.md`。
+### 不想用 Agent 也行
 
-### 方式 B：人类手动跟随
-
-打开 [`docs/使用教程.md`](docs/使用教程.md)，按阶段做。每阶段都有：要准备什么、具体命令、屏幕/设备上要做什么、怎么验收。细节命令与全部 SHA-256 基准在 `skill/references/full-guide.md`，踩坑提醒在 `docs/注意事项与避坑.md`。
+直接看 [`docs/使用教程.md`](docs/使用教程.md) 手动跟随；每阶段都有要准备什么、具体命令、屏幕/设备上做什么、怎么验收。细节命令与全部 SHA-256 基准在 `skill/references/full-guide.md`，踩坑提醒在 `docs/注意事项与避坑.md`。
 
 ### 可选 APK 镜像（Release）
 
