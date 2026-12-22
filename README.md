@@ -47,6 +47,7 @@ ksud -V                       = ksud 3.3.0 (uapi: 2)
 .
 ├── README.md                          # 你正在看的：总览 + 使用介绍
 ├── LICENSE                            # MIT（仓库文档与脚本）
+├── THIRD_PARTY_APKS.md                # Release 镜像 APK 的来源、版本、许可与 SHA-256
 ├── docs/
 │   ├── 使用教程.md                    # 从零到完成的手把手教程（人手可跟随）
 │   └── 注意事项与避坑.md              # 注意事项、红线、实机踩坑合集
@@ -79,6 +80,20 @@ Agent 会按 `SKILL.md` 的阶段 0~5 执行，每阶段做验收门检查，并
 ### 方式 B：人类手动跟随
 
 打开 [`docs/使用教程.md`](docs/使用教程.md)，按阶段做。每阶段都有：要准备什么、具体命令、屏幕/设备上要做什么、怎么验收。细节命令与全部 SHA-256 基准在 `skill/references/full-guide.md`，踩坑提醒在 `docs/注意事项与避坑.md`。
+
+### 可选 APK 镜像（Release）
+
+为了省去 GitHub 下载被 reset 的麻烦，[Release `apks-v1`](https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/tag/apks-v1) 附上了 4 个**未经修改的原版开源 APK**（SHA-256 与上游官方摘要一致）：
+
+| 文件 | 用途 | 许可 |
+|---|---|---|
+| `shizuku-v13.6.0.r1086.2650830c-release.apk` | Shizuku 13.6.0（给 Oplus Root 授权） | Apache-2.0 |
+| `Oplus.Root_2.57-multi.apk` | Oplus-Multi-Root 2.57-multi（CVE-2026-99491 临时提权） | GPL-2.0 |
+| `KernelSU_v3.3.2_32767-release.apk` | KernelSU 3.3.2（阶段 1 临时 root 的管理器） | GPL-3.0 |
+| `KernelSU_v3.3.0_32601-release.apk` | KernelSU 3.3.0（阶段 5 永久 Root，须与 LKM/ksuinit 同版本） | GPL-3.0 |
+
+**OPLUSBox 2.6.7 没有镜像**：上游仓库未声明开源许可（默认保留所有权利），请自行到 [daxiaamu/OPlusBox Releases v2.6.7](https://github.com/daxiaamu/OPlusBox/releases/tag/v2.6.7) 下载并核对 SHA-256 `da7ba1db3f94f0cceb3a9bc5b449a7d9ec2418289ffc7f024b4c88076c289183`。
+来源、校验值与许可细节见 [`THIRD_PARTY_APKS.md`](THIRD_PARTY_APKS.md)。**16.0.8.310 官方整包（9.29 GB，OPPO 版权）不在本仓库分发**，请按教程从 OPPO 官方 CDN 下载。
 
 ---
 
@@ -127,6 +142,27 @@ Agent 会按 `SKILL.md` 的阶段 0~5 执行，每阶段做验收门检查，并
 
 ---
 
+## 机型 / 内存版本适用性
+
+本仓库只针对 **OPD2515 / OP6548L1**。OPPO Pad Mini 国行在售有三种内存/存储组合（8+256、12+256、12+512），另外还有「柔光版」——OPPO 海外规格页把 Matte Display Edition 标为 **OPD2516**（国内柔光版是否同 SKU 未核实）。适用性如下：
+
+| 机型 / 版本 | 本流程（降级→解锁→KernelSU） | 依据 / 说明 |
+|---|---|---|
+| **OPD2515 12+256** | ✅ **实机签收** | 本仓库流程来源设备：17.0.1.201 → 16.0.8.310 → 解锁 → KernelSU 3.3.0，普通重启后 Root 保持 |
+| **OPD2515 12+512** | ✅ **实机签收** | 上游作者设备（GuangYiDing 仓库文档标注 12GB/512GB 实机验证） |
+| OPD2515 8+256 | ⚠️ **未验证**（理论可行，自担风险） | 同机型、同 SoC、同官方 16.0.8.310 包。降级+解锁的每一步都只跟**系统构建**走：Oplus Root 的临时提权按 `uname -r` 匹配（12G 机上 17.0.1.201 是 `6.12.69-…-g5fd39602326e`），`preload.so` 对应 `6.12.58-…-ab15213644`。若 8+256 的 `uname -r` 与这两串完全一致，流程逻辑上一致；但**没有 8+256 的实机签收记录**（上游只把 8G 列为 macOS 装机的实验性支持）。先按下面「三步自检」确认再决定。 |
+| OPD2516（柔光版 / Matte Display Edition） | ❌ **不要用** | 不同型号 SKU（海外规格页标 OPD2516），未做任何验证。 |
+
+**三步自检（任何版本动手前都跑一遍，不匹配就停）：**
+
+```bash
+adb shell "getprop ro.product.model"          # 必须是 OPD2515
+adb shell "uname -r"                          # 17 源应为 6.12.69-…-g5fd39602326e；16 目标应为 6.12.58-…-ab15213644-4k
+# 进入 OPLUSBox → 信息页：ARB 必须显示 0（需要先获得 ROOT 授权才能检测）
+```
+
+> 注：内存/存储大小本身**不影响**解锁与 Root 步骤（不涉及分区改盘）。真正跟内存/容量有关的区别在后续的 **macOS 装机阶段**（`p16 unixnu` 容量档位、Data 种子大小、8G 运存的省内存参数），那部分请看上游仓库 `docs/FIRST_TIME_INSTALL.md`。
+
 ## FAQ
 
 **Q：这真的能成吗，不会变砖吧？**
@@ -147,8 +183,8 @@ A：解锁+Root 是前置阶段。后续属于另一个大工程（改 GPT 缩 F
 **Q：升级到 17.0.2.300 了还能做吗？**
 A：未验证。17.0.2.300 的内核与 ARB 状态社区还在确认，别先升级；如果你已经在 17.0.2.300，先去仓库 Discussion 看有没有新的实测再动手。
 
-**Q：12+256 能做吗？**
-A：解锁流程本身与容量无关；后续刷 macOS 时分给 `p16 unixnu` 的容量档位不同（256G 选 150/118/86 GiB）。本仓库的解锁/root 流程在 12+256 的 `OPD2515` 实机上完成。
+**Q：12+256 能做吗？8+256 呢？**
+A：解锁/Root 流程本身与内存、存储容量无关，只跟机型 SKU 和系统/内核构建有关。12+256（本仓库实机）与 12+512（上游作者实机）已签收；8+256 未验证（见〈机型 / 内存版本适用性〉）。后续刷 macOS 时才需要按容量选 `p16 unixnu` 档位（256G 选 150/118/86 GiB）。
 
 ---
 

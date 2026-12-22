@@ -28,6 +28,7 @@
 | Superturtle toolkit | `SuperTurtleDev/gbl_root_canoe` Release `6.2.216` → `toolkit_windows.zip`（含 `bin/extractfv.exe`、`bin/patch_abl.exe`、BDS/tools） | 410,025 | `418804bb7cde397a5d4bd96d5e407b112262477d7f2197eb7051c011a3b5c034` |
 
 > 实机网络下 GitHub Release (`objects.githubusercontent.com`) 常被 reset：用镜像前缀 `https://gh-proxy.com/https://github.com/...` 下载，**并核对上表 GitHub API 给出的 digest**。
+> 本仓库 Release `apks-v1` 已镜像 4 个未修改的开源 APK（Shizuku / Oplus.Root / KernelSU 3.3.2 / KernelSU 3.3.0），校验值见 `THIRD_PARTY_APKS.md`；OPLUSBox 因上游未声明开源许可不镜像，仍按上表上游链接下载并核对 digest。
 
 ByteJuno 材料包解压后（`unzip research-materials.zip -d materials/`）关键条目：
 
