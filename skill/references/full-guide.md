@@ -21,10 +21,10 @@
 |---|---|---|---|
 | 16.0.8.310 官方整包 | `https://downgradefs.coloros.com/downgrade/26/08/05/17382ffdf41a49d1a24518cc5a27f2ed.zip`（需 UA `ColorOSAssist/1.4.42 (Windows)` 或空 UA） | 9,288,049,464 | MD5 `2b47024d72064fad93fd5a2886a3b458` |
 | ByteJuno 研究材料包 | GitHub `ByteJuno/OPPO-Pad-Mini-Root-Research` Release `research-2026-10-22-r1` → `OPD2515-research-materials-20261022.zip` | 97,980,526 | `6683f799c89f91f63bb485fb0656a1919a63e20eb5ce29c8d7e0d72b5d0bb83b` |
-| Oplus-Multi-Root | `touchscale/Oplus-Multi-Root` Release `v2.57-multi` → `Oplus.Root_2.57-multi.apk` | 9,767,033 | `6f69d525d90d3f2e4166649329543417318b14c3cde900e32252447c585783fe` |
-| KernelSU v3.3.2 | `tiann/KernelSU` Release `v3.3.2` → `KernelSU_v3.3.2_32767-release.apk` | 14,877,611 | `6ec8cf9be90b88328e9298702b43be42c1d12f8843c34dddf8de6bee38115790` |
-| OPLUSBox 2.6.7 | `daxiaamu/OPlusBox` Release `v2.6.7` → `OPLUSBox-2.6.7.apk` | 9,768,628 | `da7ba1db3f94f0cceb3a9bc5b449a7d9ec2418289ffc7f024b4c88076c289183` |
-| Shizuku 13.6.0 | `RikkaApps/Shizuku` Release `v13.6.0` → `shizuku-v13.6.0.r1086.2650830c-release.apk` | 2,571,773 | （Release API 无 digest；校验字节数） |
+| Oplus-Multi-Root | **优先** 本仓库 `apks-v1` 镜像 `https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/download/apks-v1/Oplus.Root_2.57-multi.apk`；上游 `touchscale/Oplus-Multi-Root` Release `v2.57-multi` → `Oplus.Root_2.57-multi.apk` | 9,767,033 | `6f69d525d90d3f2e4166649329543417318b14c3cde900e32252447c585783fe` |
+| KernelSU v3.3.2 | **优先** 本仓库 `apks-v1` 镜像 `https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/download/apks-v1/KernelSU_v3.3.2_32767-release.apk`；上游 `tiann/KernelSU` Release `v3.3.2` → `KernelSU_v3.3.2_32767-release.apk` | 14,877,611 | `6ec8cf9be90b88328e9298702b43be42c1d12f8843c34dddf8de6bee38115790` |
+| OPLUSBox 2.6.7 | **未镜像**（上游无开源许可）`daxiaamu/OPlusBox` Release `v2.6.7` → `OPLUSBox-2.6.7.apk` | 9,768,628 | `da7ba1db3f94f0cceb3a9bc5b449a7d9ec2418289ffc7f024b4c88076c289183` |
+| Shizuku 13.6.0 | **优先** 本仓库 `apks-v1` 镜像 `https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/download/apks-v1/shizuku-v13.6.0.r1086.2650830c-release.apk`；上游 `RikkaApps/Shizuku` Release `v13.6.0` → `shizuku-v13.6.0.r1086.2650830c-release.apk` | 2,571,773 | `6e273ab0e991c4e79bc8b1bbb9b9dd739ccac1a8712a541a214078886b7b790f`（上游 API 无 digest，实测值；以字节数交叉核对） |
 | Superturtle toolkit | `SuperTurtleDev/gbl_root_canoe` Release `6.2.216` → `toolkit_windows.zip`（含 `bin/extractfv.exe`、`bin/patch_abl.exe`、BDS/tools） | 410,025 | `418804bb7cde397a5d4bd96d5e407b112262477d7f2197eb7051c011a3b5c034` |
 
 > 实机网络下 GitHub Release (`objects.githubusercontent.com`) 常被 reset：用镜像前缀 `https://gh-proxy.com/https://github.com/...` 下载，**并核对上表 GitHub API 给出的 digest**。
@@ -43,7 +43,7 @@ ByteJuno 材料包解压后（`unzip research-materials.zip -d materials/`）关
 | `tools/RebootTools.efi` | 同上目录 | 32,768 | `983f549a62b52c705f1b0e01eaaeb72c05d96184fd4c200ac3547d003244431a` |
 | `tools/ArbTools.efi` | 同上目录 | 28,672 | `04465d99fc80626ce4b3cc218077129dcef770cf441cc141ed523da41b5334b1` |
 | `tools/ENTRIES` | 同上目录 | 93 | `0fea2a1630cef51000e9a5523f3bb859e7f062b63e51a0033077b89bb37872f3` |
-| `KernelSU-v3.3.0.apk` | `root-work/tools/KernelSU-v3.3.0.apk` | 10,777,987 | `c197060ecb89702e7d54a4c95e29cf5e8d97369bbbb436979ab7fd6bcde7b077` |
+| `KernelSU-v3.3.0.apk` | `root-work/tools/KernelSU-v3.3.0.apk`（同文件亦有本仓库 `apks-v1` 镜像 `KernelSU_v3.3.0_32601-release.apk`） | 10,777,987 | `c197060ecb89702e7d54a4c95e29cf5e8d97369bbbb436979ab7fd6bcde7b077` |
 | `ksuinit-aarch64` | `root-work/tools/ksuinit-aarch64` | 607,360 | `b49fff3252cdcd14bf80472becbd96c4f17028a632b364e8d455d335b94f1345` |
 | `lkm-aarch64-android16-6.12_kernelsu.ko` | `root-work/tools/lkm-aarch64-android16-6.12_kernelsu.ko` | 386,624 | `877286f81d500c4ec546c96e9718c186b7379573c97ba5d5a35dd9a91465d076` |
 | `ksud`（Windows） | `root-work/tools/ksud-x86_64-pc-windows-gnu.exe` | 6,635,087 | 随 3.3.0 发布 |
@@ -64,8 +64,17 @@ md5sum D:/ColorOSData/OPD2515_16.0.8.310_downgrade.zip   # 2b47024d72064fad93fd5
 # 2) 推送到平板（约 5 分钟，31MB/s）
 MSYS_NO_PATHCONV=1 adb push "D:/ColorOSData/OPD2515_16.0.8.310_downgrade.zip" "/sdcard/OPD2515_16.0.8.310_downgrade.zip"
 
-# 3) 下载 4 个 APK 并核对 sha256（见上表），安装
-for f in shizuku-v13.6.0.apk Oplus.Root_2.57-multi.apk KernelSU_v3.3.2.apk OPLUSBox-2.6.7.apk; do
+# 3) 下载 4 个 APK 并核对 sha256（见 §1 表），安装
+#    3 个开源 APK 优先走本仓库 Release apks-v1 镜像；OPLUSBox 未镜像，走上游
+mkdir -p D:/ColorOSData/apks && cd D:/ColorOSData/apks
+M="https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/download/apks-v1"
+curl -sS -L -O "$M/shizuku-v13.6.0.r1086.2650830c-release.apk"
+curl -sS -L -O "$M/Oplus.Root_2.57-multi.apk"
+curl -sS -L -O "$M/KernelSU_v3.3.2_32767-release.apk"
+# 上游被 reset 时在整条 URL 前加 https://gh-proxy.com/
+curl -sS -L -o OPLUSBox-2.6.7.apk "https://github.com/daxiaamu/OPlusBox/releases/download/v2.6.7/OPLUSBox-2.6.7.apk"
+sha256sum *.apk   # 对照 §1 表：shizuku 6e273ab0… / oplusroot 6f69d525… / ksu332 6ec8cf9b… / oplusbox da7ba1db…
+for f in *.apk; do
   MSYS_NO_PATHCONV=1 adb install -r -g "D:/ColorOSData/apks/$f"
 done
 # 注：adb install 期间平板可能弹出「安全验证」滑块（com.oplus.appdetail InstallGuideActivity），
@@ -197,7 +206,7 @@ fastboot flash init_boot_a "D:/ColorOSData/ksu-output/kernelsu_patched-init_boot
 fastboot reboot
 ```
 
-开机后：`adb install -r D:/ColorOSData/materials/root-work/tools/KernelSU-v3.3.0.apk` → KernelSU → 超级用户 → 右上角 ⋯ → 显示系统应用 ON → 搜索 `shell` → Shell (com.android.shell) → 超级用户开关 ON。
+开机后：`adb install -r D:/ColorOSData/materials/root-work/tools/KernelSU-v3.3.0.apk`（或本仓库 `apks-v1` 镜像的 `KernelSU_v3.3.0_32601-release.apk`，sha256 同为 `c197060e…`；**别装成 3.3.2**）→ KernelSU → 超级用户 → 右上角 ⋯ → 显示系统应用 ON → 搜索 `shell` → Shell (com.android.shell) → 超级用户开关 ON。
 
 验收（普通重启前后各一次）：
 

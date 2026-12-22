@@ -41,7 +41,13 @@ agent_created: true
 官方 `downgrade.coloros.com/downgrade/query-v3` 目前对 OPD2515 只返 `code 200` 无 data（无降级包）→ 直接走社区路线（来源：GuangYiDing 仓库 Discussion #38）：
 
 1. 下载官方 16.0.8.310 整包：`https://downgradefs.coloros.com/downgrade/26/08/05/17382ffdf41a49d1a24518cc5a27f2ed.zip`（**必须用 UA `ColorOSAssist/1.4.42 (Windows)` 或空 UA，浏览器 UA 会 403**），校验 9,288,049,464 bytes + MD5 `2b47024d72064fad93fd5a2886a3b458`，推送到 `/sdcard/OPD2515_16.0.8.310_downgrade.zip`。
-2. 装 4 个 APK：Oplus-Multi-Root v2.57-multi、Shizuku 13.6.0、KernelSU v3.3.2、OPLUSBox 2.6.7（来源与 SHA-256 见 `references/full-guide.md`）。`adb install` 会被平板「安全验证」滑块拦截，需手动或模拟滑动通过。
+2. 装 4 个 APK（3 个优先取本技能仓库 Release `apks-v1` 镜像，GitHub 上游被 reset 时也能下；OPLUSBox 未镜像，只能走上游）：
+   - 镜像直链前缀 `https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/download/apks-v1/<文件名>`（必要时在整条 URL 前加 `https://gh-proxy.com/`）：
+     - `shizuku-v13.6.0.r1086.2650830c-release.apk` — 2,571,773 B，SHA-256 `6e273ab0e991c4e79bc8b1bbb9b9dd739ccac1a8712a541a214078886b7b790f`
+     - `Oplus.Root_2.57-multi.apk` — 9,767,033 B，SHA-256 `6f69d525d90d3f2e4166649329543417318b14c3cde900e32252447c585783fe`
+     - `KernelSU_v3.3.2_32767-release.apk` — 14,877,611 B，SHA-256 `6ec8cf9be90b88328e9298702b43be42c1d12f8843c34dddf8de6bee38115790`
+   - **OPLUSBox 2.6.7**（未镜像，上游未声明开源许可）：`daxiaamu/OPlusBox` Release `v2.6.7` → `OPLUSBox-2.6.7.apk` — 9,768,628 B，SHA-256 `da7ba1db3f94f0cceb3a9bc5b449a7d9ec2418289ffc7f024b4c88076c289183`
+   - 上游原始链接与完整 SHA-256 表见 `references/full-guide.md` §1；**下载后先 `sha256sum` 核对再装**。`adb install -r -g` 会被平板「安全验证」滑块拦截，需手动或模拟滑动通过。
 3. 启动 Shizuku（adb 或无线调试，确认 `ps -A | grep shizuku_server`）→ Oplus Root 点「请求授权」→ 状态应显示「就绪 / Shizuku 已授权 / KernelSU 已安装」→ 提权页向下滚动点「一键提权」（选匹配内核的 profile；实机用的是 CVE-2026-99491，内核 `g5fd39602326e` 匹配）→ 成功后 `adb shell su -c id` 返回 `uid=0`。
 4. OPLUSBox → 点 ROOT 授权（KernelSU 弹窗允许）→ 确认「ROOT 授权：已获取」「ARB: 0」→ 功能页下滚到「系统工具 → 增强型本地安装」→ 自动进入系统更新页显示 `OPD2515_16.0.8.310 | 8.65 GB` 并自动开始安装（进度写入非活动槽）→ 等 `update_engine` 100%（实机约 10 分钟）→ 自动重启并 wipe → 槽位切到 `_a`。
 5. 重启后走开机向导 → 重新打开 USB 调试并接受授权 → **验收**：`ro.build.display.id == OPD2515_16.0.8.310(CN01)`、`ro.boot.slot_suffix == _a`、`uname -r == 6.12.58-…-ab15213644-4k`、`ro.build.version.ota == OPD2515_11.A.32_0320_202606152300`。（数据已清空，之前装的 App 全没了。）
@@ -73,7 +79,7 @@ agent_created: true
 
 ### 阶段 5：KernelSU 3.3.0 LKM 永久 Root
 
-1. 材料包 `root-work/tools/`：`ksud-x86_64-pc-windows-gnu.exe`、`lkm-aarch64-android16-6.12_kernelsu.ko`（`877286f8…`）、`ksuinit-aarch64`（`b49fff32…`）、`KernelSU-v3.3.0.apk`（`c197060e…`）。管理器/ksud/ksuinit/LKM 必须同版本 3.3.0。
+1. 材料包 `root-work/tools/`：`ksud-x86_64-pc-windows-gnu.exe`、`lkm-aarch64-android16-6.12_kernelsu.ko`（`877286f8…`）、`ksuinit-aarch64`（`b49fff32…`）、`KernelSU-v3.3.0.apk`（`c197060e…`；同文件也在本仓库 Release `apks-v1` 镜像：`KernelSU_v3.3.0_32601-release.apk`，10,777,987 B，`c197060e…`，材料包丢了时从这里取）。管理器/ksud/ksuinit/LKM 必须同版本 3.3.0（**别用 `apks-v1` 里的 3.3.2 APK 配 3.3.0 的 LKM**）。
 2. 打补丁（输出必须是 8,388,608 B）：`ksud.exe boot-patch --boot backup/live-310/init_boot_a.img --module lkm-…ko --init ksuinit-aarch64 --kmi android16-6.12 --arch aarch64 --out ./ksu-output --out-name kernelsu_patched-init_boot.img`
 3. 刷入：`adb reboot bootloader` → 直接落到 GBL Fastboot，`fastboot getvar product` 必须是 **`canoe`**、`getvar current-slot` 为 `a`；`fastboot flash init_boot_a <patched.img>` → `fastboot reboot`。
 4. 开机后 `adb install -r KernelSU-v3.3.0.apk` → 打开 KernelSU（显示「工作中 / LKM」）→ 超级用户 → 右上角 ⋯ → 勾「显示系统应用」→ 搜索 `shell` → 点 Shell (`com.android.shell`) → 打开「超级用户」开关 → 确认变 ON。
@@ -83,6 +89,7 @@ agent_created: true
 ## 常用防坑快查
 
 - 降级包 CDN 403 → 用 UA `ColorOSAssist/1.4.42 (Windows)` 或空 UA。
+- GitHub Release 下载被 reset / 卡住 → 三个开源 APK（Shizuku / Oplus.Root / KernelSU 3.3.2）改走本仓库 `apks-v1` 镜像：`https://github.com/choksta/oppo-pad-mini-unlock-skill/releases/download/apks-v1/<文件名>`，不通再加 `https://gh-proxy.com/` 前缀；`apks-v1` 里同时有 `KernelSU_v3.3.0_32601-release.apk` 供阶段 5 用。
 - `adb install` 被「安全验证」滑块挡住 → 拖动滑块（截屏算坐标）或用户手动过。
 - VioletToolBox-Plus 4.1.0 降级助手：安装目录缺 `OTA_113.apk`；旧 APK 1.2.8 在 Android 17 上广播启动会 `ForegroundServiceStartNotAllowedException` 崩溃；启动官方 ColorOS 助手会自动下发 OTA_17 插件（APK 1.2.10）并装到平板（该 APK 同时也能让 VioletToolBox 查询走通）——但官方查询仍返空。
 - `preload.so` 触发后设备重启了 → 重新熄屏锁屏再触发；成功窗口很短，把 trigger 与后续命令串在一条 `adb shell` 里。
